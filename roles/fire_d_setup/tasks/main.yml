@@ -1,0 +1,9 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for fire_d_setup
+- name: enable firewall service
+  community.general.ufw:
+    state: enabled
+  become: true
+  when: ansible_facts['distribution'] == "Ubuntu"
+
